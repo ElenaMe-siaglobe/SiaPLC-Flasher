@@ -1,0 +1,59 @@
+{
+  "theme": "luma-1",
+  "language": "ru",
+  "font_size": 20,
+  "zoom": 1.0,
+  "start_in_tray": false,
+  "open_maximized": false,
+  "port": "",
+  "board_profile": "esp32-s3",
+  "firmware_path": "",
+  "image_mode": "auto",
+  "flash_baud": 460800,
+  "fallback_flash_baud": 460800,
+  "monitor_baud": 115200,
+  "flash_baud_options": [115200, 230400, 460800, 921600],
+  "monitor_baud_options": [9600, 57600, 115200, 230400, 460800, 921600],
+  "hide_ip": true,
+  "auto_scroll": true,
+  "auto_monitor_after_flash": true,
+  "esptool_path": "esptool.exe",
+  "monitor_dtr": false,
+  "monitor_rts": false,
+  "board_profiles": [
+    {
+      "id": "esp32-s3",
+      "name": "ESP32-S3",
+      "chip": "esp32s3",
+      "bootloader_offset": "0x0",
+      "partitions_offset": "0x8000",
+      "firmware_offset": "0x10000",
+      "nvs_offset": "0x9000",
+      "nvs_size": "0x5000",
+      "flash_mode": "keep",
+      "flash_freq": "keep",
+      "flash_size": "keep"
+    },
+    {
+      "id": "esp32",
+      "name": "ESP32",
+      "chip": "esp32",
+      "bootloader_offset": "0x1000",
+      "partitions_offset": "0x8000",
+      "firmware_offset": "0x10000",
+      "nvs_offset": "0x9000",
+      "nvs_size": "0x5000",
+      "flash_mode": "keep",
+      "flash_freq": "keep",
+      "flash_size": "keep"
+    }
+  ],
+  "wifi": {
+    "method": "nvs",
+    "namespace": "fbd-wifi",
+    "ssid_key": "ssid",
+    "pass_key": "pass",
+    "origin_key": "origin",
+    "origin_value": "user"
+  }
+}

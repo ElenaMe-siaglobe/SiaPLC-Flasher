@@ -1,0 +1,807 @@
+<!-- MIT License · Copyright (c) 2026 Elena Me · SiaPLC-AiStudio (SiaGlobe, SiaPLC) · Source: https://siaplc.ru · MANIFEST-CODE-MIT -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SiaFlasher.Controls"
+        xmlns:loc="using:SiaFlasher.Controls"
+        xmlns:models="using:SiaFlasher.Models"
+        x:Class="SiaFlasher.Views.MainWindow"
+        Title="SiaPLC-Flasher"
+        Width="1400" Height="980" MinWidth="1100" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        WindowDecorations="BorderOnly"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="64"
+        Background="{DynamicResource FlBgBrush}"
+        FontFamily="{DynamicResource FlUiFont}">
+
+  <Window.Styles>
+    <Style Selector="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.h1">
+      <Setter Property="FontSize" Value="22"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlMutedBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="{DynamicResource FlMonoFont}"/>
+    </Style>
+    <Style Selector="TextBlock.small">
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlMutedBrush}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.summary">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style Selector="TextBlock.summary.error">
+      <Setter Property="Foreground" Value="{DynamicResource FlAlarmBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.stageNum">
+      <Setter Property="Foreground" Value="{DynamicResource FlMutedBrush}"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="TextBlock.stageNum.active">
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.stageNum.done">
+      <Setter Property="Foreground" Value="{DynamicResource FlGreenBrush}"/>
+    </Style>
+    <Style Selector="Border.stageDot">
+      <Setter Property="Width" Value="28"/>
+      <Setter Property="Height" Value="28"/>
+      <Setter Property="CornerRadius" Value="14"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineStrongBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource FlPanelAltBrush}"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Border.stageDot.active">
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+    </Style>
+    <Style Selector="Border.stageDot.done">
+      <Setter Property="BorderBrush" Value="{DynamicResource FlGreenBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource FlGreenSoftBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.stageLabel">
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlMutedBrush}"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="TextAlignment" Value="Center"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="Margin" Value="0,6,0,0"/>
+    </Style>
+    <Style Selector="TextBlock.stageLabel.active">
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+    </Style>
+    <Style Selector="TextBlock.stageLabel.done">
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+    </Style>
+
+    <!-- Buttons -->
+    <Style Selector="Button.tool">
+      <Setter Property="Background" Value="{DynamicResource FlPanelAltBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineBrush}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="MinHeight" Value="38"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.tool:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.tool:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.tool:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.chipToggle">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlMutedBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineBrush}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Padding" Value="12,7"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="MinHeight" Value="34"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.chipToggle:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.chipToggle.active">
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.chipToggle.active /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="{DynamicResource FlPrimaryBgBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlPrimaryFgBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlPrimaryBorderBrush}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Padding" Value="24,10"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="MinHeight" Value="44"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource FlPrimaryFgBrush}"/>
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlPrimaryHoverBgBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlPrimaryHoverBorderBrush}"/>
+    </Style>
+    <Style Selector="Button.primary:disabled">
+      <Setter Property="Opacity" Value="0.55"/>
+    </Style>
+    <Style Selector="Button.headerTab">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlHeaderTextBrush}"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Padding" Value="12,6"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.headerTab:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineBrush}"/>
+    </Style>
+    <Style Selector="Button.headerTab.active">
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.headerTab.active /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.headerLang">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlHeaderTextBrush}"/>
+      <Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="1.5"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Padding" Value="9,5"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="MinHeight" Value="30"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.headerLang:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineBrush}"/>
+    </Style>
+    <Style Selector="Button.headerLang.active">
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.headerLang.active /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAccentSoftBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.headerIcon">
+      <Setter Property="Width" Value="34"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.headerIcon TextBlock">
+      <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+      <Setter Property="FontSize" Value="19"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlHeaderTextBrush}"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.headerIcon:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlPanelAltBrush}"/>
+    </Style>
+    <Style Selector="Button.headerIcon:pointerover TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Button.sysBtn">
+      <Setter Property="Width" Value="42"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.sysBtn TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource FlHeaderTextBrush}"/>
+      <Setter Property="FontSize" Value="14"/>
+      <Setter Property="HorizontalAlignment" Value="Center"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Button.sysBtn:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlPanelAltBrush}"/>
+    </Style>
+    <Style Selector="Button.sysBtn.close:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FlAlarmBrush}"/>
+    </Style>
+    <Style Selector="Button.sysBtn.close:pointerover TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource FlPrimaryFgBrush}"/>
+    </Style>
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="MinHeight" Value="0"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="TextBlock.Foreground" Value="{DynamicResource FlAccentHoverBrush}"/>
+    </Style>
+
+    <!-- Input fields -->
+    <Style Selector="TextBox">
+      <Setter Property="Background" Value="{DynamicResource FlInputBgBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineBrush}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Padding" Value="10,7"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="MinHeight" Value="38"/>
+      <Setter Property="SelectionBrush" Value="{DynamicResource FlSelectionBrush}"/>
+      <Setter Property="CaretBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineStrongBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource FlInputBgBrush}"/>
+    </Style>
+    <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource FlInputBgBrush}"/>
+    </Style>
+    <Style Selector="ComboBox">
+      <Setter Property="Background" Value="{DynamicResource FlInputBgBrush}"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineBrush}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Padding" Value="10,6"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="MinHeight" Value="38"/>
+    </Style>
+    <Style Selector="ComboBox:pointerover /template/ Border#Background">
+      <Setter Property="BorderBrush" Value="{DynamicResource FlLineStrongBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource FlInputBgBrush}"/>
+    </Style>
+    <Style Selector="ComboBox:focus /template/ Border#Background">
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="ToggleButton">
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+    </Style>
+    <Style Selector="CheckBox">
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlTextBrush}"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="CheckBox /template/ Border#NormalRectangle">
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+    </Style>
+
+    <!-- Security/status button: destructive board action -->
+    <Style Selector="Button.danger">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="{DynamicResource FlAlarmBrush}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAlarmBrush}"/>
+      <Setter Property="BorderThickness" Value="2"/>
+      <Setter Property="CornerRadius" Value="{DynamicResource FlButtonRadius}"/>
+      <Setter Property="Padding" Value="14,8"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="MinHeight" Value="38"/>
+      <Setter Property="Cursor" Value="Hand"/>
+    </Style>
+    <Style Selector="Button.danger:pointerover /template/ ContentPresenter">
+      <Setter Property="BorderBrush" Value="{DynamicResource FlAlarmBrush}"/>
+      <Setter Property="Background" Value="{DynamicResource FlAlarmSoftBrush}"/>
+    </Style>
+    <Style Selector="Ellipse.stateDot">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="Height" Value="10"/>
+      <Setter Property="Fill" Value="{DynamicResource FlMutedBrush}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Ellipse.stateDot.monitor">
+      <Setter Property="Fill" Value="{DynamicResource FlGreenBrush}"/>
+    </Style>
+    <Style Selector="Ellipse.stateDot.flashing">
+      <Setter Property="Fill" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Ellipse.pipeDot">
+      <Setter Property="Width" Value="8"/>
+      <Setter Property="Height" Value="8"/>
+      <Setter Property="Fill" Value="{DynamicResource FlGreenBrush}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style Selector="Ellipse.pipeDot.active">
+      <Setter Property="Fill" Value="{DynamicResource FlAccentBrush}"/>
+    </Style>
+    <Style Selector="Ellipse.dotAccent">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="Height" Value="10"/>
+      <Setter Property="Fill" Value="{DynamicResource FlAccentBrush}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,*,Auto" Background="{DynamicResource FlBgBrush}">
+    <Border x:Name="HeaderBar" Grid.Row="0" Height="64"
+            Background="{DynamicResource FlHeaderBrush}"
+            BorderBrush="{DynamicResource FlLineBrush}" BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="*,Auto,*" Margin="6,0,6,0">
+
+        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" Margin="8,0,0,0" VerticalAlignment="Center">
+          <controls:LogoMark Width="28" Height="28"
+                             Plate="{DynamicResource FlAccentBrush}"
+                             Glyph="{DynamicResource FlLogoTextBrush}"/>
+          <TextBlock Text="SiaPLC-Flasher" FontSize="17" FontWeight="Bold"
+                     Foreground="{DynamicResource FlHeaderTextBrush}" VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding HeaderSubtitle}" FontSize="12"
+                     Foreground="{DynamicResource FlHeaderTextBrush}" Opacity="0.78" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+          <Border Background="{DynamicResource FlPanelAltBrush}"
+                  BorderBrush="{DynamicResource FlLineBrush}" BorderThickness="1"
+                  CornerRadius="{DynamicResource FlButtonRadius}" Padding="6,2" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="3" VerticalAlignment="Center">
+              <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                         Foreground="{DynamicResource FlHeaderTextBrush}" VerticalAlignment="Center" Margin="3,0,2,0"/>
+              <ItemsControl ItemsSource="{Binding LanguageOptions}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="2"/>
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Button Classes="headerLang" Classes.active="{Binding IsActive}"
+                            Content="{Binding CodeUpper}" Command="{Binding SelectCommand}"
+                            ToolTip.Tip="{Binding Name}"/>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+
+          <Border Width="1" Height="24" Background="{DynamicResource FlLineBrush}" Margin="6,0" VerticalAlignment="Center"/>
+
+          <ItemsControl ItemsSource="{Binding ThemeOptions}" VerticalAlignment="Center">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="4"/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Button Classes="headerTab" Classes.active="{Binding IsActive}"
+                        Content="{Binding DisplayName}" Command="{Binding SelectCommand}"
+                        ToolTip.Tip="{Binding Tooltip}"/>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" HorizontalAlignment="Right">
+          <Button Classes="headerTab" Classes.active="{Binding HideIp}"
+                  Content="{Binding HideIpLabel}" Command="{Binding ToggleHideIpCommand}"
+                  ToolTip.Tip="{Binding HideIpTooltip}"
+                  VerticalAlignment="Center"/>
+          <Button Classes="headerIcon" Command="{Binding CheckUpdatesCommand}"
+                  loc:Loc.Tip="header.update_tip" VerticalAlignment="Center">
+            <TextBlock Text="&#xE72C;"/>
+          </Button>
+          <Button Classes="headerIcon" Click="OnSettingsClick"
+                  loc:Loc.Tip="header.settings_tip" VerticalAlignment="Center">
+            <TextBlock Text="&#xE713;"/>
+          </Button>
+          <Border Width="1" Height="24" Background="{DynamicResource FlLineBrush}" Margin="4,0" VerticalAlignment="Center"/>
+          <Button Classes="sysBtn" Click="OnMinimizeClick" loc:Loc.Tip="window.minimize">
+            <TextBlock Text="—"/>
+          </Button>
+          <Button Classes="sysBtn" Click="OnMaximizeClick" loc:Loc.Tip="window.maximize">
+            <TextBlock x:Name="MaximizeGlyph" Text="□"/>
+          </Button>
+          <Button Classes="sysBtn close" Click="OnCloseClick" loc:Loc.Tip="window.close">
+            <TextBlock Text="✕"/>
+          </Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid x:Name="BodyRoot" Grid.Row="1" Background="{DynamicResource FlBgBrush}" ClipToBounds="True">
+      <controls:GridBackgroundControl GridLine="{DynamicResource FlGridLineBrush}" Step="{DynamicResource FlGridStep}" IsHitTestVisible="False"/>
+      <ScrollViewer x:Name="BodyScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <LayoutTransformControl x:Name="ScaleHost">
+          <Grid Margin="18,14,18,10" RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
+
+          <!-- ===================== CONTROL PANEL ===================== -->
+          <controls:ThemeCard Grid.Row="0" Margin="0,0,0,12"
+                              Fill="{DynamicResource FlPanelBrush}"
+                              Stroke="{DynamicResource FlLineBrush}"
+                              ShadowBrush="{DynamicResource FlCardShadowBrush}"
+                              StrokeThickness="{DynamicResource FlCardBorderThickness}"
+                              Radius="{DynamicResource FlCardRadius}"
+                              HudMode="{Binding IsHudTheme}"
+                              Accent="{DynamicResource FlAccentBrush}">
+            <Grid Margin="16,12" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+
+              <Grid Grid.Row="0" ColumnDefinitions="Auto,170,Auto,*,Auto,Auto" ColumnSpacing="10">
+                <TextBlock Grid.Column="0" Classes="caption" loc:Loc.Key="ui.board" VerticalAlignment="Center"/>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding Boards}" SelectedItem="{Binding SelectedBoard}"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Text="{Binding Name}" Foreground="{DynamicResource FlTextBrush}"/>
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <TextBlock Grid.Column="2" Classes="caption" loc:Loc.Key="ui.com_port" VerticalAlignment="Center"/>
+                <ComboBox Grid.Column="3" ItemsSource="{Binding Ports}" SelectedItem="{Binding SelectedPort}"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="{Binding PortName}" FontWeight="Bold" Foreground="{DynamicResource FlAccentBrush}"/>
+                        <TextBlock Text="{Binding FriendlyName}" Foreground="{DynamicResource FlTextBrush}"/>
+                      </StackPanel>
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+
+                <Button Grid.Column="4" Classes="tool" loc:Loc.Key="ui.refresh" loc:Loc.Tip="ui.refresh_tip"
+                        Command="{Binding RefreshPortsCommand}" VerticalAlignment="Center"/>
+
+                <Border Grid.Column="5" Background="{DynamicResource FlPanelAltBrush}"
+                        BorderBrush="{DynamicResource FlLineBrush}" BorderThickness="1.5"
+                        CornerRadius="{DynamicResource FlButtonRadius}" Padding="12,7" VerticalAlignment="Center">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Ellipse Classes="stateDot" Classes.monitor="{Binding IsMonitorState}" Classes.flashing="{Binding IsFlashingState}"/>
+                    <TextBlock Text="{Binding StateText}" FontWeight="Bold" FontSize="13.5"/>
+                  </StackPanel>
+                </Border>
+              </Grid>
+
+              <StackPanel Grid.Row="1" Spacing="5">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="8">
+                  <TextBlock Grid.Column="0" Classes="caption" loc:Loc.Key="ui.firmware" VerticalAlignment="Center"/>
+                  <TextBox Grid.Column="1" Text="{Binding FirmwarePath}" loc:Loc.Placeholder="ui.firmware_placeholder"
+                           VerticalAlignment="Center"/>
+                  <Button Grid.Column="2" Classes="tool" loc:Loc.Key="ui.browse" Command="{Binding BrowseFirmwareCommand}" VerticalAlignment="Center"/>
+                  <Button Grid.Column="3" Classes="chipToggle" Classes.active="{Binding ForceFileSet}"
+                          loc:Loc.Key="ui.file_set" Command="{Binding ToggleForceFileSetCommand}"
+                          loc:Loc.Tip="ui.file_set_tip"
+                          VerticalAlignment="Center"/>
+                  <Button Grid.Column="4" Classes="tool" loc:Loc.Key="ui.pack_zip"
+                          loc:Loc.Tip="ui.pack_zip_tip"
+                          Command="{Binding PackZipCommand}" VerticalAlignment="Center"/>
+                </Grid>
+                <TextBlock Classes="summary" Classes.error="{Binding HasPlanError}" Text="{Binding ImageSummary}" Margin="92,0,0,0"/>
+                <Grid IsVisible="{Binding HasZipSaved}" ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="92,2,0,0">
+                  <TextBlock Classes="caption" loc:Loc.Key="zip.saved_here" VerticalAlignment="Center"/>
+                  <TextBox Grid.Column="1" Text="{Binding ZipSavedFolder}" IsReadOnly="True"
+                           FontFamily="{DynamicResource FlMonoFont}" FontSize="12.5"
+                           MinHeight="32" Padding="8,4" VerticalAlignment="Center"/>
+                </Grid>
+                <TextBlock Classes="small" Text="{Binding ZipStatusText}" IsVisible="{Binding HasZipStatus}"
+                           Foreground="{DynamicResource FlAlarmBrush}" TextWrapping="Wrap" Margin="92,0,0,0"/>
+              </StackPanel>
+
+              <Grid Grid.Row="2" ColumnDefinitions="Auto,120,Auto,120,*,Auto,Auto,Auto,Auto" ColumnSpacing="6">
+                <TextBlock Grid.Column="0" Classes="caption" loc:Loc.Key="ui.flash_baud" VerticalAlignment="Center"/>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding FlashBauds}" SelectedItem="{Binding SelectedFlashBaud}"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Column="2" Classes="caption" loc:Loc.Key="ui.monitor_baud" VerticalAlignment="Center"/>
+                <ComboBox Grid.Column="3" ItemsSource="{Binding MonitorBauds}" SelectedItem="{Binding SelectedMonitorBaud}"
+                          HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+
+                <Button Grid.Column="5" Classes="tool" Content="{Binding MonitorToggleText}"
+                        Command="{Binding ToggleMonitorCommand}" VerticalAlignment="Center"/>
+                <Button Grid.Column="6" Classes="danger" loc:Loc.Key="ui.format_board"
+                        loc:Loc.Tip="ui.format_board_tip" Padding="12,8"
+                        Command="{Binding FormatBoardCommand}" VerticalAlignment="Center"/>
+                <Button Grid.Column="7" Classes="tool" loc:Loc.Key="ui.restart_board"
+                        loc:Loc.Tip="ui.restart_board_tip" Padding="12,8"
+                        Command="{Binding RestartBoardCommand}" VerticalAlignment="Center"/>
+                <Button Grid.Column="8" Classes="primary" loc:Loc.Key="ui.flash"
+                        Command="{Binding FlashCommand}" VerticalAlignment="Center"
+                        loc:Loc.Tip="ui.flash_tip"/>
+              </Grid>
+            </Grid>
+          </controls:ThemeCard>
+
+          <!-- ===================== MAIN AREA ===================== -->
+          <Grid Grid.Row="1" ColumnDefinitions="1.22*,1*" ColumnSpacing="12">
+
+            <!-- Left column: progress + IP -->
+            <Grid Grid.Column="0" RowDefinitions="Auto,Auto" RowSpacing="12" VerticalAlignment="Top">
+              <controls:ThemeCard Grid.Row="0"
+                                  Fill="{DynamicResource FlPanelBrush}"
+                                  Stroke="{DynamicResource FlLineBrush}"
+                                  ShadowBrush="{DynamicResource FlCardShadowBrush}"
+                                  StrokeThickness="{DynamicResource FlCardBorderThickness}"
+                                  Radius="{DynamicResource FlCardRadius}"
+                                  HudMode="{Binding IsHudTheme}"
+                                  Accent="{DynamicResource FlAccentBrush}">
+                <Grid Margin="18,14" RowDefinitions="Auto,Auto,Auto,*">
+                  <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="2">
+                      <TextBlock Classes="caption" Text="{Binding ProgressCardCaption}"/>
+                      <TextBlock Classes="h1" Text="{Binding ProgressTitle}" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding ProgressPercentText}" FontSize="34" FontWeight="Bold"
+                               Foreground="{DynamicResource FlAccentBrush}" FontFamily="{DynamicResource FlMonoFont}"
+                               VerticalAlignment="Center"/>
+                  </Grid>
+
+                  <controls:FirmwareProgressControl Grid.Row="1" Margin="0,8,0,14" Height="18"
+                                                    Progress="{Binding ProgressPercent}"
+                                                    IsBusy="{Binding IsFlashingState}"
+                                                    HudMode="{Binding IsHudTheme}"
+                                                    Accent="{DynamicResource FlAccentBrush}"
+                                                    Track="{DynamicResource FlPanelAltBrush}"
+                                                    Line="{DynamicResource FlLineBrush}"
+                                                    GradientStart="{DynamicResource FlProgressGradStartBrush}"
+                                                    GradientEnd="{DynamicResource FlProgressGradEndBrush}"/>
+
+                  <ItemsControl Grid.Row="2" ItemsSource="{Binding Stages}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <UniformGrid Columns="5"/>
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <StackPanel HorizontalAlignment="Center" Margin="2,0">
+                          <Border Classes="stageDot" Classes.done="{Binding IsDone}" Classes.active="{Binding IsActive}">
+                            <TextBlock Classes="stageNum" Classes.done="{Binding IsDone}" Classes.active="{Binding IsActive}"
+                                       Text="{Binding StateText}"/>
+                          </Border>
+                          <TextBlock Classes="stageLabel" Classes.done="{Binding IsDone}" Classes.active="{Binding IsActive}"
+                                     Text="{Binding Title}"/>
+                        </StackPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+
+                  <Border Grid.Row="3" Margin="0,12,0,0" Padding="12,9"
+                          Background="{DynamicResource FlPanelAltBrush}"
+                          BorderBrush="{DynamicResource FlLineBrush}" BorderThickness="1"
+                          CornerRadius="{DynamicResource FlButtonRadius}" VerticalAlignment="Bottom">
+                    <TextBlock Text="{Binding ProgressDetail}" Classes="mono" FontSize="12.5"
+                               Foreground="{DynamicResource FlTextBrush}" TextWrapping="Wrap"/>
+                  </Border>
+                </Grid>
+              </controls:ThemeCard>
+
+              <controls:ThemeCard Grid.Row="1"
+                                  Fill="{DynamicResource FlPanelBrush}"
+                                  Stroke="{DynamicResource FlLineBrush}"
+                                  ShadowBrush="{DynamicResource FlCardShadowBrush}"
+                                  StrokeThickness="{DynamicResource FlCardBorderThickness}"
+                                  Radius="{DynamicResource FlCardRadius}"
+                                  HudMode="{Binding IsHudTheme}"
+                                  Accent="{DynamicResource FlAccentBrush}">
+                <Grid Margin="18,12" RowDefinitions="Auto,Auto,Auto" RowSpacing="6">
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Ellipse Classes="dotAccent"/>
+                    <TextBlock Classes="caption" Text="{Binding IpCardCaption}" VerticalAlignment="Center"/>
+                  </StackPanel>
+
+                  <TextBlock Grid.Row="1" loc:Loc.Key="ui.no_ip_yet"
+                             IsVisible="{Binding NoBoardIp}" FontSize="16" FontWeight="SemiBold"
+                             Foreground="{DynamicResource FlMutedBrush}" Margin="0,4,0,2"/>
+
+                  <StackPanel Grid.Row="1" IsVisible="{Binding HasBoardIp}" Spacing="8" Margin="0,2,0,0">
+                    <TextBlock Text="{Binding DisplayBoardUrl}" FontSize="30" FontWeight="Bold"
+                               FontFamily="{DynamicResource FlMonoFont}"
+                               Foreground="{DynamicResource FlAccentBrush}" TextWrapping="Wrap"/>
+                  </StackPanel>
+
+                  <Grid Grid.Row="2" ColumnDefinitions="Auto,Auto,*" ColumnSpacing="10" Margin="0,6,0,0">
+                    <Button Grid.Column="0" Classes="tool" loc:Loc.Key="ui.copy_ip" Command="{Binding CopyIpCommand}"
+                            IsVisible="{Binding HasBoardIp}"/>
+                    <Button Grid.Column="1" Classes="tool" loc:Loc.Key="ui.open_panel" Command="{Binding OpenPanelCommand}"
+                            IsVisible="{Binding HasBoardIp}"/>
+                    <TextBlock Grid.Column="2" Text="{Binding CopyStatusText}" Classes="small"
+                               Foreground="{DynamicResource FlGreenBrush}" VerticalAlignment="Center"/>
+                  </Grid>
+                </Grid>
+              </controls:ThemeCard>
+            </Grid>
+
+            <!-- Right column: Wi-Fi -->
+            <Grid Grid.Column="1" RowDefinitions="Auto" VerticalAlignment="Top">
+
+              <controls:ThemeCard Grid.Row="0" MinHeight="292" VerticalAlignment="Top"
+                                  Fill="{DynamicResource FlPanelBrush}"
+                                  Stroke="{DynamicResource FlLineBrush}"
+                                  ShadowBrush="{DynamicResource FlCardShadowBrush}"
+                                  StrokeThickness="{DynamicResource FlCardBorderThickness}"
+                                  Radius="{DynamicResource FlCardRadius}"
+                                  HudMode="{Binding IsHudTheme}"
+                                  Accent="{DynamicResource FlAccentBrush}">
+                <Grid Margin="16,12,16,20" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+                  <TextBlock Grid.Row="0" Classes="caption" Text="{Binding WifiCardCaption}"/>
+
+                  <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <ComboBox Grid.Column="0" ItemsSource="{Binding WifiProfiles}" SelectedItem="{Binding SelectedWifiProfile}"
+                              HorizontalAlignment="Stretch" loc:Loc.Placeholder="ui.wifi_profiles_placeholder">
+                      <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                          <TextBlock Text="{Binding Name}" Foreground="{DynamicResource FlTextBrush}"/>
+                        </DataTemplate>
+                      </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Grid.Column="1" Classes="tool" loc:Loc.Key="ui.save" Command="{Binding SaveWifiProfileCommand}"
+                            Padding="10,7" FontSize="12.5" loc:Loc.Tip="ui.save_profile_tip"/>
+                    <Button Grid.Column="2" Classes="tool" loc:Loc.Key="ui.delete" Command="{Binding DeleteWifiProfileCommand}"
+                            Padding="10,7" FontSize="12.5"/>
+                  </Grid>
+
+                  <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <StackPanel Grid.Column="0" Spacing="4">
+                      <TextBlock Classes="caption" loc:Loc.Key="ui.ssid_caption"/>
+                      <TextBox Text="{Binding WifiSsidDisplay, Mode=TwoWay}" IsReadOnly="{Binding HideIp}"
+                               loc:Loc.Placeholder="ui.ssid_placeholder"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="4">
+                      <TextBlock Classes="caption" loc:Loc.Key="ui.password_caption"/>
+                      <TextBox Text="{Binding WifiPassword}" PasswordChar="●" loc:Loc.Placeholder="ui.password_placeholder"/>
+                    </StackPanel>
+                  </Grid>
+
+                  <Grid Grid.Row="3" ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Button Grid.Column="0" Classes="primary" loc:Loc.Key="ui.write_wifi" Command="{Binding WriteWifiCommand}"
+                            Padding="18,9" FontSize="14" MinHeight="40"/>
+                    <TextBlock Grid.Column="1" Text="{Binding WifiStatusText}" Classes="small"
+                               VerticalAlignment="Center" TextWrapping="Wrap"/>
+                  </Grid>
+
+                  <TextBlock Grid.Row="4" Classes="small" Text="{Binding WifiSummaryText}" FontSize="12"/>
+                </Grid>
+              </controls:ThemeCard>
+            </Grid>
+          </Grid>
+
+          <!-- ===================== SERIAL MONITOR (LEFT) + EVENT LOG (RIGHT) ===================== -->
+          <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+            <controls:ThemeCard Grid.Column="0" Height="280" VerticalAlignment="Top"
+                                Fill="{DynamicResource FlPanelBrush}"
+                                Stroke="{DynamicResource FlLineBrush}"
+                                ShadowBrush="{DynamicResource FlCardShadowBrush}"
+                                StrokeThickness="{DynamicResource FlCardBorderThickness}"
+                                Radius="{DynamicResource FlCardRadius}"
+                                HudMode="{Binding IsHudTheme}"
+                                Accent="{DynamicResource FlAccentBrush}">
+              <Grid Margin="14,10" RowDefinitions="Auto,*" RowSpacing="7">
+                <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="10">
+                  <TextBlock Grid.Column="0" Classes="h2" Text="{Binding SerialCardCaption}" VerticalAlignment="Center"/>
+                  <TextBlock Grid.Column="1" Classes="mono" Text="{Binding MonitorPortLabel}" FontSize="13"
+                             Foreground="{DynamicResource FlAccentBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                  <Button Grid.Column="2" Classes="chipToggle" Classes.active="{Binding AutoScroll}"
+                          Content="{Binding AutoScrollLabel}" Command="{Binding ToggleAutoScrollCommand}" VerticalAlignment="Center"/>
+                  <Button Grid.Column="3" Classes="tool" loc:Loc.Key="ui.clear" Command="{Binding ClearSerialCommand}"
+                          Padding="10,5" MinHeight="30" FontSize="12"/>
+                  <Button Grid.Column="4" Classes="tool" Content="{Binding MonitorToggleText}" Command="{Binding ToggleMonitorCommand}"
+                          Padding="10,5" MinHeight="30" FontSize="12"/>
+                </Grid>
+                <Border Grid.Row="1" Background="{DynamicResource FlInputBgBrush}"
+                        BorderBrush="{DynamicResource FlLineBrush}" BorderThickness="1"
+                        CornerRadius="{DynamicResource FlButtonRadius}" Padding="2">
+                  <controls:LogTextEditor x:Name="SerialEditor"
+                                          FontFamily="{DynamicResource FlMonoFont}"
+                                          FontSize="12.5"
+                                          Background="Transparent"
+                                          Foreground="{DynamicResource FlTextBrush}"
+                                          BorderThickness="0"
+                                          Padding="6,4"/>
+                </Border>
+              </Grid>
+            </controls:ThemeCard>
+
+            <controls:ThemeCard Grid.Column="1" Height="280" VerticalAlignment="Top"
+                                Fill="{DynamicResource FlPanelBrush}"
+                                Stroke="{DynamicResource FlLineBrush}"
+                                ShadowBrush="{DynamicResource FlCardShadowBrush}"
+                                StrokeThickness="{DynamicResource FlCardBorderThickness}"
+                                Radius="{DynamicResource FlCardRadius}"
+                                HudMode="{Binding IsHudTheme}"
+                                Accent="{DynamicResource FlAccentBrush}">
+              <Grid Margin="14,12" RowDefinitions="Auto,*" RowSpacing="8">
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                  <TextBlock Grid.Column="0" Classes="h2" Text="{Binding LogCardTitle}" VerticalAlignment="Center"/>
+                  <Button Grid.Column="1" Classes="tool" loc:Loc.Key="ui.clear" Command="{Binding ClearLogCommand}"
+                          Padding="10,5" MinHeight="30" FontSize="12"/>
+                </Grid>
+                <Border Grid.Row="1" Background="{DynamicResource FlInputBgBrush}"
+                        BorderBrush="{DynamicResource FlLineBrush}" BorderThickness="1"
+                        CornerRadius="{DynamicResource FlButtonRadius}" Padding="2">
+                  <controls:LogTextEditor x:Name="AppLogEditor"
+                                          FontFamily="{DynamicResource FlMonoFont}"
+                                          FontSize="12.5"
+                                          Background="Transparent"
+                                          Foreground="{DynamicResource FlTextBrush}"
+                                          BorderThickness="0"
+                                          Padding="6,4"/>
+                </Border>
+              </Grid>
+            </controls:ThemeCard>
+          </Grid>
+        </Grid>
+        </LayoutTransformControl>
+      </ScrollViewer>
+    </Grid>
+
+    <!-- ===================== FOOTER / STATUS BAR ===================== -->
+    <!-- MANIFEST-FOOTER-FREE: open program footer with clickable website -->
+    <Border Grid.Row="2" Background="{DynamicResource FlBgBrush}" Padding="22,2,22,8">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+        <WrapPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock Text="{Binding FooterBrand}" Classes="small" VerticalAlignment="Center"/>
+          <Button Classes="link" Content="{Binding FooterSiteLabel}" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding FooterSiteUrl}" Margin="4,0,0,0"/>
+          <TextBlock Text="{Binding FooterDeveloper}" Classes="small" VerticalAlignment="Center" Margin="4,0,0,0"/>
+          <Button Classes="link" Content="{Binding FooterAuthorLabel}" Command="{Binding OpenUrlCommand}" CommandParameter="{Binding FooterAuthorUrl}" Margin="4,0,0,0"/>
+          <TextBlock Text="{Binding FooterLicense}" Classes="small" VerticalAlignment="Center" Margin="4,0,0,0"/>
+        </WrapPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Ellipse Classes="pipeDot" Classes.active="{Binding IsPipeActive}"/>
+          <TextBlock Text="{Binding PipeStatusText}" Classes="mono" FontSize="12"
+                     Foreground="{DynamicResource FlTextBrush}" VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding PipeCommandCountText}" Classes="small" VerticalAlignment="Center"/>
+          <TextBlock Text="•" Classes="small" VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding VersionText}" Classes="mono" FontSize="12.5" FontWeight="Bold"
+                     Foreground="{DynamicResource FlAccentBrush}" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

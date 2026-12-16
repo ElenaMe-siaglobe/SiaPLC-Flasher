@@ -1,0 +1,95 @@
+{
+  "schema": "sia.showcase/1",
+  "id": "SiaPLC-Flasher",
+  "lang": "en",
+  "title": "SiaPLC-Flasher — ESP32/ESP32-S3 Flasher, Serial Monitor & NVS Wi-Fi",
+  "summary": "A portable Windows utility for flashing ready-made .bin images into ESP32 and ESP32-S3 boards without PlatformIO or Python, with a live Serial monitor that finds the board IP and field Wi-Fi provisioning via NVS — in three themes: LUMA-1, VECTRA-9 and KIBER-7.",
+  "description": [
+    {
+      "title": "What it is",
+      "text": "SiaPLC-Flasher is a standalone desktop tool for flashing ready binaries to ESP32 and ESP32-S3 boards, watching the Serial port and changing the board's Wi-Fi credentials in the field. No PlatformIO, Python or compilers are needed on the target PC: esptool.exe ships next to the program."
+    },
+    {
+      "title": "Flashing and baud rates",
+      "text": "Supports a single merged image at 0x0 or a set of bootloader.bin / partitions.bin / firmware.bin at board-profile offsets. The program closes the Serial monitor, switches the port to the flash baud rate, visualises the stages Connect → Erase → Writing blocks → Verify → Reboot, and automatically falls back from high speed to 460800 baud when sync fails. After flashing it restores the monitor baud rate and reopens the Serial monitor."
+    },
+    {
+      "title": "Serial monitor and board IP",
+      "text": "The built-in monitor listens to UART, highlights SiaPLC system messages and automatically extracts the board IP from FBD:IP=, IP:, STA IP: and http://192.168… lines. The address is shown prominently in the Board Online card with Copy IP and Open dashboard in browser buttons. The Hide IP toggle in the header (on by default) masks it as http://192.168.***.*** in the card, Serial monitor and system log while copy and open-dashboard keep using the real address. The port monitor and event log are AvaloniaEdit text fields: lines can be selected and copied, long messages wrap by word, and system, success and error records are coloured with the theme palette."
+    },
+    {
+      "title": "Erase and restart the board",
+      "text": "To the left of Flash are the Erase board and Restart buttons. Erase wipes the entire board flash via esptool erase_flash — bootloader, firmware, NVS and LittleFS — so testing can start from a clean board before flashing it again. Restart pulses the reset line over the selected COM port and keeps receiving the boot log in the Serial monitor."
+    },
+    {
+      "title": "Packing firmware for home",
+      "text": "The Pack ZIP button creates a Прошивка-для-дома folder next to the firmware with no extra questions: it holds every file needed for flashing — bootloader.bin, partitions.bin, firmware.bin and littlefs.bin — a ПРОЧТИ-МЕНЯ.txt note and the ready archive SiaPLC-FBD-Mini-firmware.zip. The form immediately shows a ZIP saved here box with the folder path so you can take the files with you."
+    },
+    {
+      "title": "Field Wi-Fi via NVS",
+      "text": "Change the network without rebuilding firmware: the tool generates an NVS image with namespace fbd-wifi, keys ssid, pass and origin=user, writes it to the NVS partition (0x9000, size 0x5000 for ESP32-S3 by default) and reboots the board. Verified compatible with SiaPLC-FBD-Mini firmware. Wi-Fi settings are stored locally in the _private/Network.private.json folder next to the program; that folder is not uploaded to git."
+    },
+    {
+      "title": "Local channel and three themes",
+      "text": "Other ecosystem programs control the tool over the named pipe \\\\.\\pipe\\sia.flasher without opening any IP ports: ping, state, load_and_flash, set_wifi, format_board, restart_board, capture_ui, set_theme. The interface is native Avalonia 12 with no WebView2, available in three switchable themes: light LUMA-1, dark tactical VECTRA-9 and bright classroom KIBER-7."
+    }
+  ],
+  "features": [
+    {
+      "title": "Smart baud switching",
+      "text": "Separate Flash Baudrate and Monitor Baudrate lists; if sync fails at 921600 the tool falls back to 460800 and retries automatically."
+    },
+    {
+      "title": "IP capture from UART",
+      "text": "A live log parser finds the board address in FBD:IP=, IP:, STA IP: and http://192.168… lines and offers a one-click dashboard button."
+    },
+    {
+      "title": "Wi-Fi in NVS without rebuild",
+      "text": "Writes ssid / pass / origin=user keys into the fbd-wifi namespace of the NVS partition over COM and reboots the board."
+    },
+    {
+      "title": "Text-field logs",
+      "text": "The Serial monitor and event log are built on AvaloniaEdit: select and copy with the mouse, word wrapping, smooth scrolling and colour labels by record type."
+    },
+    {
+      "title": "Erase and restart the board",
+      "text": "Buttons to the left of Flash: full flash erase via esptool erase_flash and a board reset pulse over the COM port for quick testing."
+    },
+    {
+      "title": "ZIP for moving to another PC",
+      "text": "One button collects the needed .bin files and archive into the Прошивка-для-дома folder and shows the path on the form; no save-location dialog is needed."
+    },
+    {
+      "title": "Named pipe \\\\.\\pipe\\sia.flasher",
+      "text": "JSON commands ping, state, load_and_flash, set_wifi, format_board, restart_board, capture_ui and set_theme for integration with SiaPLC-FBD-Mini and other tools."
+    },
+    {
+      "title": "Three themes: LUMA-1, VECTRA-9 and KIBER-7",
+      "text": "Theme switch right in the header: light friendly LUMA-1 mode, dark tactical VECTRA-9 console and bright classroom stand KIBER-7."
+    },
+    {
+      "title": "Portable and no hardcoded values",
+      "text": "Bundled esptool.exe; runtime settings and board profiles live in flasher.config.json, Wi-Fi lives in _private/Network.private.json next to the EXE; identity and version come from the EXE itself."
+    }
+  ],
+  "themes": [
+    {
+      "id": "luma-1",
+      "title": "LUMA-1",
+      "preview": "preview-luma-1.webp",
+      "screen": "screen-luma-1.png"
+    },
+    {
+      "id": "vectra-9",
+      "title": "VECTRA-9",
+      "preview": "preview-vectra-9.webp",
+      "screen": "screen-vectra-9.png"
+    },
+    {
+      "id": "kiber-7",
+      "title": "KIBER-7",
+      "preview": "preview-kiber-7.webp",
+      "screen": "screen-kiber-7.png"
+    }
+  ]
+}

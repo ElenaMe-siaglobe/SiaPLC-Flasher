@@ -1,0 +1,41 @@
+# SiaPLC-Flasher — .NET 10 / C# / Avalonia
+bin/
+obj/
+publish/
+publish-debug/
+artifacts/
+TestResults/
+*.pdb
+*.user
+*.suo
+*.cache
+.vs/
+.idea/
+.vscode/
+
+# Built binaries and bundled tools (produced by SiaPublish)
+*.exe
+*.dll
+*.nupkg
+
+# Local program data and logs
+*.log
+build.json
+_private/
+flasher.config.json
+flasher.config.json.bak
+flasher.config.json.tmp
+ui.json
+ui.json.bak
+*.bak
+*.tmp
+
+# Debug screenshots and temporary captures
+screenshots/
+shots/
+*.tmp.png
+
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store

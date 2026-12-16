@@ -1,0 +1,95 @@
+{
+  "schema": "sia.showcase/1",
+  "id": "SiaPLC-Flasher",
+  "lang": "zh",
+  "title": "SiaPLC-Flasher — ESP32/ESP32-S3 烧录、串口监视器与 NVS Wi-Fi 配置",
+  "summary": "面向 Windows 的便携工具：无需 PlatformIO 和 Python 即可将现成的 .bin 烧录到 ESP32 / ESP32-S3，内置实时串口监视器自动识别板卡 IP，并可通过 NVS 现场修改 Wi-Fi；提供 LUMA-1、VECTRA-9 与 KIBER-7 三套主题。",
+  "description": [
+    {
+      "title": "这是什么",
+      "text": "SiaPLC-Flasher 是一款独立的桌面工具，用于向 ESP32 / ESP32-S3 板卡烧录现成的二进制固件、查看串口输出并在现场配置板卡 Wi-Fi。目标电脑无需安装 PlatformIO、Python 或编译器：esptool.exe 已随程序附带。"
+    },
+    {
+      "title": "烧录与波特率",
+      "text": "支持从 0x0 开始的合并镜像，也支持按板卡配置地址烧录 bootloader.bin / partitions.bin / firmware.bin 文件组。程序会自动关闭串口监视器，将端口切换到烧录波特率，并可视化显示“连接 → 擦除 → 写入区块 → 校验 → 重启板卡”各阶段；高波特率同步失败时会自动回退到 460800。烧录完成后端口恢复监视波特率并自动重新打开串口监视器。"
+    },
+    {
+      "title": "串口监视器与板卡 IP",
+      "text": "内置监视器监听 UART，高亮 SiaPLC 系统消息，并根据 FBD:IP=、IP:、STA IP:、http://192.168… 等格式自动识别板卡 IP 地址。地址会醒目显示在“板卡在线”卡片中，并提供“复制 IP”和“在浏览器中打开控制台”按钮。标题栏中的“隐藏 IP”开关（默认开启）会将卡片、串口监视器和系统日志中的地址掩码为 http://192.168.***.***，而复制和打开控制台仍使用真实地址。串口监视器和事件日志使用 AvaloniaEdit 文本字段：可用鼠标选择和复制、长消息按词换行，系统消息、成功和错误记录按主题颜色着色。"
+    },
+    {
+      "title": "擦除并重启板卡",
+      "text": "“烧录”按钮左侧提供“擦除板卡”和“重启”：擦除通过 esptool erase_flash 清除整块板卡的闪存（引导程序、固件、NVS 和 LittleFS），从干净的板卡开始测试后再重新烧录；重启通过所选 COM 端口发送复位脉冲，并继续在串口监视器中接收启动日志。"
+    },
+    {
+      "title": "打包固件带回家",
+      "text": "点击“打包 ZIP”后，程序会在固件旁创建“Прошивка-для-дома”文件夹，里面直接放着烧录所需的全部文件：bootloader.bin、partitions.bin、firmware.bin 和 littlefs.bin，以及说明文件 ПРОЧТИ-МЕНЯ.txt 和压缩包 SiaPLC-FBD-Mini-firmware.zip。界面会立刻显示“ZIP 保存位置”输入框和文件夹路径，方便带走。"
+    },
+    {
+      "title": "通过 NVS 现场配置 Wi-Fi",
+      "text": "无需重新编译固件即可切换网络：程序生成 NVS 镜像，写入命名空间 fbd-wifi 及键 ssid、pass 和 origin=user，将其写入 NVS 分区（ESP32-S3 默认地址 0x9000，大小 0x5000）并重启板卡。已验证兼容 SiaPLC-FBD-Mini 固件。Wi-Fi 配置保存在程序旁的 _private/Network.private.json 本地文件夹中，该文件夹不会上传到 git。"
+    },
+    {
+      "title": "本地通道与三套主题",
+      "text": "生态系统中的其他程序可通过命名管道 \\\\.\\pipe\\sia.flasher 控制本工具，不开放任何 IP 端口，支持 ping、state、load_and_flash、set_wifi、format_board、restart_board、capture_ui 与 set_theme。界面基于原生 Avalonia 12，不使用 WebView2，可在亮色友好的 LUMA-1、暗色战术控制台 VECTRA-9 与明亮课堂展示 KIBER-7 之间切换。"
+    }
+  ],
+  "features": [
+    {
+      "title": "智能波特率切换",
+      "text": "烧录波特率与监视波特率分别设置；921600 同步失败时自动回退到 460800 并重试。"
+    },
+    {
+      "title": "从 UART 捕获 IP",
+      "text": "实时日志解析器从 FBD:IP=、IP:、STA IP: 与 http://192.168… 中提取板卡地址，一键打开控制台。"
+    },
+    {
+      "title": "免重新编译写入 NVS Wi-Fi",
+      "text": "通过 COM 口向 NVS 分区的 fbd-wifi 命名空间写入 ssid / pass / origin=user 并重启板卡。"
+    },
+    {
+      "title": "文本字段日志",
+      "text": "串口监视器和事件日志基于 AvaloniaEdit：支持鼠标选择和复制、按词换行、平滑滚动，并按记录类型着色。"
+    },
+    {
+      "title": "擦除与重启板卡",
+      "text": "“烧录”左侧的按钮：通过 esptool erase_flash 完全擦除闪存，以及通过 COM 端口发送复位脉冲，便于快速测试。"
+    },
+    {
+      "title": "用于带走的 ZIP",
+      "text": "一个按钮把所需的 .bin 文件和压缩包放入“Прошивка-для-дома”文件夹，并在界面上显示路径；无需选择保存位置。"
+    },
+    {
+      "title": "命名管道 \\\\.\\pipe\\sia.flasher",
+      "text": "JSON 命令 ping、state、load_and_flash、set_wifi、format_board、restart_board、capture_ui 和 set_theme，便于与 SiaPLC-FBD-Mini 等程序集成。"
+    },
+    {
+      "title": "三套主题：LUMA-1、VECTRA-9 与 KIBER-7",
+      "text": "窗口标题栏中直接切换：明亮友好的 LUMA-1、暗色战术控制台 VECTRA-9 与明亮课堂展示 KIBER-7。"
+    },
+    {
+      "title": "便携与零硬编码",
+      "text": "附带 esptool.exe；运行设置与板卡配置保存在 flasher.config.json，Wi-Fi 保存在程序旁的 _private/Network.private.json；名称与版本直接读取自 EXE。"
+    }
+  ],
+  "themes": [
+    {
+      "id": "luma-1",
+      "title": "LUMA-1",
+      "preview": "preview-luma-1.webp",
+      "screen": "screen-luma-1.png"
+    },
+    {
+      "id": "vectra-9",
+      "title": "VECTRA-9",
+      "preview": "preview-vectra-9.webp",
+      "screen": "screen-vectra-9.png"
+    },
+    {
+      "id": "kiber-7",
+      "title": "KIBER-7",
+      "preview": "preview-kiber-7.webp",
+      "screen": "screen-kiber-7.png"
+    }
+  ]
+}
