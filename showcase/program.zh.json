@@ -3,7 +3,7 @@
   "id": "SiaPLC-Flasher",
   "lang": "zh",
   "title": "SiaPLC-Flasher — ESP32/ESP32-S3 烧录、串口监视器与 NVS Wi-Fi 配置",
-  "summary": "面向 Windows 的便携工具：无需 PlatformIO 和 Python 即可将现成的 .bin 烧录到 ESP32 / ESP32-S3，内置实时串口监视器自动识别板卡 IP，并可通过 NVS 现场修改 Wi-Fi；提供 LUMA-1、VECTRA-9 与 KIBER-7 三套主题。",
+  "summary": "面向 Windows 的便携工具：无需 PlatformIO 和 Python 即可将现成的 .bin 烧录到 ESP32 / ESP32-S3，内置实时串口监视器自动识别板卡 IP，并可通过 NVS 现场修改 Wi-Fi；提供 LUMA-1、VECTRA-9、KIBER-7 与 QUBIT-11 四套主题。",
   "description": [
     {
       "title": "这是什么",
@@ -30,8 +30,8 @@
       "text": "无需重新编译固件即可切换网络：程序生成 NVS 镜像，写入命名空间 fbd-wifi 及键 ssid、pass 和 origin=user，将其写入 NVS 分区（ESP32-S3 默认地址 0x9000，大小 0x5000）并重启板卡。已验证兼容 SiaPLC-FBD-Mini 固件。Wi-Fi 配置保存在程序旁的 _private/Network.private.json 本地文件夹中，该文件夹不会上传到 git。"
     },
     {
-      "title": "本地通道与三套主题",
-      "text": "生态系统中的其他程序可通过命名管道 \\\\.\\pipe\\sia.flasher 控制本工具，不开放任何 IP 端口，支持 ping、state、load_and_flash、set_wifi、format_board、restart_board、capture_ui 与 set_theme。界面基于原生 Avalonia 12，不使用 WebView2，可在亮色友好的 LUMA-1、暗色战术控制台 VECTRA-9 与明亮课堂展示 KIBER-7 之间切换。"
+      "title": "本地通道与四套主题",
+      "text": "生态系统中的其他程序可通过命名管道 \\\\.\\pipe\\sia.flasher 控制本工具，不开放任何 IP 端口，支持 ping、state、load_and_flash、set_wifi、format_board、restart_board、capture_ui 与 set_theme。界面基于原生 Avalonia 12，不使用 WebView2，可在亮色友好的 LUMA-1、暗色战术控制台 VECTRA-9、明亮课堂展示 KIBER-7 与深蓝工程主题 QUBIT-11 之间切换。"
     }
   ],
   "features": [
@@ -64,8 +64,8 @@
       "text": "JSON 命令 ping、state、load_and_flash、set_wifi、format_board、restart_board、capture_ui 和 set_theme，便于与 SiaPLC-FBD-Mini 等程序集成。"
     },
     {
-      "title": "三套主题：LUMA-1、VECTRA-9 与 KIBER-7",
-      "text": "窗口标题栏中直接切换：明亮友好的 LUMA-1、暗色战术控制台 VECTRA-9 与明亮课堂展示 KIBER-7。"
+      "title": "四套主题：LUMA-1、VECTRA-9、KIBER-7 与 QUBIT-11",
+      "text": "窗口标题栏中直接切换：明亮友好的 LUMA-1、暗色战术控制台 VECTRA-9、明亮课堂展示 KIBER-7 与深蓝工程主题 QUBIT-11。"
     },
     {
       "title": "便携与零硬编码",
@@ -90,6 +90,12 @@
       "title": "KIBER-7",
       "preview": "preview-kiber-7.webp",
       "screen": "screen-kiber-7.png"
+    },
+    {
+      "id": "qubit-11",
+      "title": "QUBIT-11",
+      "preview": "preview-qubit-11.webp",
+      "screen": "screen-qubit-11.png"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "id": "SiaPLC-Flasher",
   "lang": "en",
   "title": "SiaPLC-Flasher — ESP32/ESP32-S3 Flasher, Serial Monitor & NVS Wi-Fi",
-  "summary": "A portable Windows utility for flashing ready-made .bin images into ESP32 and ESP32-S3 boards without PlatformIO or Python, with a live Serial monitor that finds the board IP and field Wi-Fi provisioning via NVS — in three themes: LUMA-1, VECTRA-9 and KIBER-7.",
+  "summary": "A portable Windows utility for flashing ready-made .bin images into ESP32 and ESP32-S3 boards without PlatformIO or Python, with a live Serial monitor that finds the board IP and field Wi-Fi provisioning via NVS — in four themes: LUMA-1, VECTRA-9, KIBER-7 and QUBIT-11.",
   "description": [
     {
       "title": "What it is",
@@ -30,8 +30,8 @@
       "text": "Change the network without rebuilding firmware: the tool generates an NVS image with namespace fbd-wifi, keys ssid, pass and origin=user, writes it to the NVS partition (0x9000, size 0x5000 for ESP32-S3 by default) and reboots the board. Verified compatible with SiaPLC-FBD-Mini firmware. Wi-Fi settings are stored locally in the _private/Network.private.json folder next to the program; that folder is not uploaded to git."
     },
     {
-      "title": "Local channel and three themes",
-      "text": "Other ecosystem programs control the tool over the named pipe \\\\.\\pipe\\sia.flasher without opening any IP ports: ping, state, load_and_flash, set_wifi, format_board, restart_board, capture_ui, set_theme. The interface is native Avalonia 12 with no WebView2, available in three switchable themes: light LUMA-1, dark tactical VECTRA-9 and bright classroom KIBER-7."
+      "title": "Local channel and four themes",
+      "text": "Other ecosystem programs control the tool over the named pipe \\\\.\\pipe\\sia.flasher without opening any IP ports: ping, state, load_and_flash, set_wifi, format_board, restart_board, capture_ui, set_theme. The interface is native Avalonia 12 with no WebView2, available in four switchable themes: light LUMA-1, dark tactical VECTRA-9, bright classroom KIBER-7 and the dark blue engineering QUBIT-11."
     }
   ],
   "features": [
@@ -64,8 +64,8 @@
       "text": "JSON commands ping, state, load_and_flash, set_wifi, format_board, restart_board, capture_ui and set_theme for integration with SiaPLC-FBD-Mini and other tools."
     },
     {
-      "title": "Three themes: LUMA-1, VECTRA-9 and KIBER-7",
-      "text": "Theme switch right in the header: light friendly LUMA-1 mode, dark tactical VECTRA-9 console and bright classroom stand KIBER-7."
+      "title": "Four themes: LUMA-1, VECTRA-9, KIBER-7 and QUBIT-11",
+      "text": "Theme switch right in the header: light friendly LUMA-1 mode, dark tactical VECTRA-9 console, bright classroom stand KIBER-7 and the dark blue engineering theme QUBIT-11."
     },
     {
       "title": "Portable and no hardcoded values",
@@ -90,6 +90,12 @@
       "title": "KIBER-7",
       "preview": "preview-kiber-7.webp",
       "screen": "screen-kiber-7.png"
+    },
+    {
+      "id": "qubit-11",
+      "title": "QUBIT-11",
+      "preview": "preview-qubit-11.webp",
+      "screen": "screen-qubit-11.png"
     }
   ]
 }

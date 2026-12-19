@@ -59,7 +59,8 @@ public partial class MainWindow : Window
     {
         if (e.Property == WindowStateProperty)
         {
-            MaximizeGlyph.Text = WindowState == WindowState.Maximized ? "❐" : "□";
+        MaximizeGlyph.Data = StreamGeometry.Parse(
+            WindowState == WindowState.Maximized ? "M9 9h10v10H9z M5 15V5h10" : "M5 5h14v14H5z");
         }
     }
 

@@ -8,11 +8,15 @@ SiaPLC-Flasher flashes ready-made `.bin` images, watches the UART output of the 
 and changes the board's Wi-Fi credentials in the field. It ships as a small native Avalonia application and
 talks to other ecosystem tools through the local named pipe `\\.\pipe\sia.flasher` — no TCP ports.
 
-## Three signature themes
+## Four signature themes
 
 | LUMA-1 — light, friendly workshop | VECTRA-9 — dark tactical console | KIBER-7 — bright classroom stand |
 |---|---|---|
 | Warm cream surface, orange accent, soft 12 px corners and large readable labels. Made for classrooms, beginners and field work in daylight. | Graphite background, cyan `#00E5FF` / `#38BDF8` lines, strict grid, HUD corner brackets and a system log; every button, field, list and toggle follows the strict 2 px square geometry. Made for engineers and night shifts. | Clean blue-and-white workspace with clear blue highlights, calm contrast and soft 12 px corners. Made for learning, demos and bright rooms. |
+
+**QUBIT-11 — dark blue engineering theme.** Deep navy surfaces, blue `#2F7BFF` accents, blue-green
+progress and readable light text. Made for long engineering sessions and matches the QUBIT-11 palette
+of SiaPLC-FBD-Mini.
 
 ![SiaPLC-Flasher in the LUMA-1 theme](https://raw.githubusercontent.com/ElenaMe-siaglobe/SiaPLC-Flasher/v0.1.36/showcase/screen-luma-1.png)
 
@@ -20,8 +24,10 @@ talks to other ecosystem tools through the local named pipe `\\.\pipe\sia.flashe
 
 ![SiaPLC-Flasher in the KIBER-7 theme](https://raw.githubusercontent.com/ElenaMe-siaglobe/SiaPLC-Flasher/v0.1.36/showcase/screen-kiber-7.png)
 
-Switch themes right in the window header: **LUMA-1** / **VECTRA-9** / **KIBER-7**. The choice is saved in
-`flasher.config.json` as `luma-1` / `vectra-9` / `kiber-7`; old values `robot` / `space` are accepted and
+![SiaPLC-Flasher in the QUBIT-11 theme](https://raw.githubusercontent.com/ElenaMe-siaglobe/SiaPLC-Flasher/main/showcase/screen-qubit-11.png)
+
+Switch themes right in the window header: **LUMA-1** / **VECTRA-9** / **KIBER-7** / **QUBIT-11**. The choice is saved in
+`flasher.config.json` as `luma-1` / `vectra-9` / `kiber-7` / `qubit-11`; old values `robot` / `space` are accepted and
 migrated automatically. The same header has a compact **RU / EN / ZH** language selector and an update icon
 that launches `SiaUpdater`.
 
@@ -68,8 +74,8 @@ that launches `SiaUpdater`.
   (base 1400×980 capped at 94 %, minimum 1100×700, scaled down to 1100×601 on a 1920×1140 work area at 125 %);
   the Serial monitor and the event log sit side by side (left Serial, right What's happening) inside the
   scrollable form, while cards keep their natural heights instead of stretching to fill the window.
-- **Three JSON themes and JSON localization** — `themes/luma-1.json`, `themes/vectra-9.json`,
-  `themes/kiber-7.json` carry colors, geometry, fonts and localized labels; `lang/ru.json`, `lang/en.json`,
+- **Four JSON themes and JSON localization** — `themes/luma-1.json`, `themes/vectra-9.json`,
+  `themes/kiber-7.json`, `themes/qubit-11.json` carry colors, geometry, fonts and localized labels; `lang/ru.json`, `lang/en.json`,
   `lang/zh.json` hold all interface strings. Switching the language updates the header, theme labels, settings
   window and status lines immediately, and persists `language` in `flasher.config.json`.
 - **SiaUpdater integration** — the update icon in the header calls `SiaUpdater.exe` next to the program with
@@ -90,8 +96,8 @@ that launches `SiaUpdater`.
 - **Debug UI preview only by flag** — `SiaPLC-Flasher.exe --ui-preview-port 0` starts a temporary local inspector
   on an ephemeral port; normal runs open no network ports.
 - **Showcase passport `showcase/`** — `program.ru.json`, `program.en.json`, `program.zh.json`, previews
-  `preview-luma-1.webp` / `preview-vectra-9.webp` / `preview-kiber-7.webp` and full-size screenshots
-  `screen-luma-1.png` / `screen-vectra-9.png` / `screen-kiber-7.png` are read directly by the SiaGlobe portal.
+  `preview-luma-1.webp` / `preview-vectra-9.webp` / `preview-kiber-7.webp` / `preview-qubit-11.webp` and full-size screenshots
+  `screen-luma-1.png` / `screen-vectra-9.png` / `screen-kiber-7.png` / `screen-qubit-11.png` are read directly by the SiaGlobe portal.
 
 ## Named pipe protocol
 
@@ -171,7 +177,7 @@ Serial-мониторе и системном журнале и частично
 при переключении уже существующие строки монитора и журнала маскируются сразу. Рабочие настройки хранятся в `flasher.config.json`, Wi-Fi — в `_private/Network.private.json` рядом с
 программой (папка `_private` не попадает в git и архивы); локальное управление — через именованный канал
 `\\.\pipe\sia.flasher` без IP-портов. Паспорт витрины с описаниями на русском, английском и китайском и
-скриншотами трёх тем лежит в `showcase/`.
+скриншотами четырёх тем лежит в `showcase/`.
 
 Полезные ссылки: [сайт SiaGlobe](https://siaplc.ru) · [автор во ВКонтакте](https://vk.ru/siaplc).
 

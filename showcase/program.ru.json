@@ -3,7 +3,7 @@
   "id": "SiaPLC-Flasher",
   "lang": "ru",
   "title": "SiaPLC-Flasher — прошивка ESP32/ESP32-S3, Serial-монитор и Wi-Fi через NVS",
-  "summary": "Портативная утилита для Windows: прошивка готовых .bin в ESP32 и ESP32-S3 без PlatformIO и Python, живой Serial-монитор с поиском IP платы и полевая подмена Wi-Fi через NVS — в трёх темах LUMA-1, VECTRA-9 и KIBER-7.",
+  "summary": "Портативная утилита для Windows: прошивка готовых .bin в ESP32 и ESP32-S3 без PlatformIO и Python, живой Serial-монитор с поиском IP платы и полевая подмена Wi-Fi через NVS — в четырёх темах LUMA-1, VECTRA-9, KIBER-7 и QUBIT-11.",
   "description": [
     {
       "title": "Что это",
@@ -30,8 +30,8 @@
       "text": "Полевая подмена сети выполняется без пересборки прошивки: программа формирует образ NVS с namespace fbd-wifi, ключами ssid, pass и маркером origin=user, записывает его в раздел NVS (для ESP32-S3 по умолчанию 0x9000, размер 0x5000) и перезагружает плату. Совместимость подтверждена с прошивками SiaPLC-FBD-Mini. Настройки Wi-Fi хранятся локально в папке _private/Network.private.json рядом с программой; эта папка не выгружается в git."
     },
     {
-      "title": "Локальный канал и три темы",
-      "text": "Управление из других программ экосистемы идёт через именованный канал \\\\.\\pipe\\sia.flasher без открытия IP-портов: ping, state, load_and_flash, set_wifi, format_board, restart_board, capture_ui, set_theme. Интерфейс полностью нативный Avalonia 12 без WebView2 и оформлен в трёх переключаемых темах: светлая LUMA-1, тёмная тактическая VECTRA-9 и яркий учебный KIBER-7."
+      "title": "Локальный канал и четыре темы",
+      "text": "Управление из других программ экосистемы идёт через именованный канал \\\\.\\pipe\\sia.flasher без открытия IP-портов: ping, state, load_and_flash, set_wifi, format_board, restart_board, capture_ui, set_theme. Интерфейс полностью нативный Avalonia 12 без WebView2 и оформлен в четырёх переключаемых темах: светлая LUMA-1, тёмная тактическая VECTRA-9, яркий учебный KIBER-7 и инженерная тёмно-синяя QUBIT-11."
     }
   ],
   "features": [
@@ -64,8 +64,8 @@
       "text": "JSON-команды ping, state, load_and_flash, set_wifi, format_board, restart_board, capture_ui и set_theme для интеграции с SiaPLC-FBD-Mini и другими программами контура."
     },
     {
-      "title": "Три темы: LUMA-1, VECTRA-9 и KIBER-7",
-      "text": "Переключатель тем прямо в шапке окна: светлый дружелюбный режим LUMA-1, тёмная тактическая консоль VECTRA-9 и яркий учебный стенд KIBER-7."
+      "title": "Четыре темы: LUMA-1, VECTRA-9, KIBER-7 и QUBIT-11",
+      "text": "Переключатель тем прямо в шапке окна: светлый дружелюбный режим LUMA-1, тёмная тактическая консоль VECTRA-9, яркий учебный стенд KIBER-7 и тёмно-синяя инженерная тема QUBIT-11."
     },
     {
       "title": "Портативность и ноль хардкода",
@@ -90,6 +90,12 @@
       "title": "KIBER-7",
       "preview": "preview-kiber-7.webp",
       "screen": "screen-kiber-7.png"
+    },
+    {
+      "id": "qubit-11",
+      "title": "QUBIT-11",
+      "preview": "preview-qubit-11.webp",
+      "screen": "screen-qubit-11.png"
     }
   ]
 }
