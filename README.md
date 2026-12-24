@@ -4,6 +4,8 @@
 
 **Portable ESP32 / ESP32-S3 flasher, live Serial monitor and NVS Wi-Fi provisioning for Windows — one native window, no PlatformIO, no Python, no WebView2.**
 
+🏠 **All SiaGlobe ecosystem programs:** [github.com/SiaGlobe-dev](https://github.com/SiaGlobe-dev)
+
 SiaPLC-Flasher flashes ready-made `.bin` images, watches the UART output of the board, finds its IP address
 and changes the board's Wi-Fi credentials in the field. It ships as a small native Avalonia application and
 talks to other ecosystem tools through the local named pipe `\\.\pipe\sia.flasher` — no TCP ports.
@@ -18,13 +20,13 @@ talks to other ecosystem tools through the local named pipe `\\.\pipe\sia.flashe
 progress and readable light text. Made for long engineering sessions and matches the QUBIT-11 palette
 of SiaPLC-FBD-Mini.
 
-![SiaPLC-Flasher in the LUMA-1 theme](https://raw.githubusercontent.com/ElenaMe-siaglobe/SiaPLC-Flasher/v0.1.36/showcase/screen-luma-1.png)
+![SiaPLC-Flasher in the LUMA-1 theme](https://raw.githubusercontent.com/SiaGlobe-dev/SiaPLC-Flasher/v0.1.36/showcase/screen-luma-1.png)
 
-![SiaPLC-Flasher in the VECTRA-9 theme](https://raw.githubusercontent.com/ElenaMe-siaglobe/SiaPLC-Flasher/v0.1.36/showcase/screen-vectra-9.png)
+![SiaPLC-Flasher in the VECTRA-9 theme](https://raw.githubusercontent.com/SiaGlobe-dev/SiaPLC-Flasher/v0.1.36/showcase/screen-vectra-9.png)
 
-![SiaPLC-Flasher in the KIBER-7 theme](https://raw.githubusercontent.com/ElenaMe-siaglobe/SiaPLC-Flasher/v0.1.36/showcase/screen-kiber-7.png)
+![SiaPLC-Flasher in the KIBER-7 theme](https://raw.githubusercontent.com/SiaGlobe-dev/SiaPLC-Flasher/v0.1.36/showcase/screen-kiber-7.png)
 
-![SiaPLC-Flasher in the QUBIT-11 theme](https://raw.githubusercontent.com/ElenaMe-siaglobe/SiaPLC-Flasher/main/showcase/screen-qubit-11.png)
+![SiaPLC-Flasher in the QUBIT-11 theme](https://raw.githubusercontent.com/SiaGlobe-dev/SiaPLC-Flasher/main/showcase/screen-qubit-11.png)
 
 Switch themes right in the window header: **LUMA-1** / **VECTRA-9** / **KIBER-7** / **QUBIT-11**. The choice is saved in
 `flasher.config.json` as `luma-1` / `vectra-9` / `kiber-7` / `qubit-11`; old values `robot` / `space` are accepted and
