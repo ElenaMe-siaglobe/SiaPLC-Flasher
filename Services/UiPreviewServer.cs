@@ -117,8 +117,26 @@ public sealed class UiPreviewServer : IDisposable
                     return;
                 }
 
+                // Та же снятая самой программой картинка может быть отдана как WebP.
+                // ?format=webp&quality=78&out=<путь> сохраняет WebP и возвращает его байты.
+                var format = (query.TryGetValue("format", out var f) ? f : "png").TrimStart('.').ToLowerInvariant();
+                var outPath = query.TryGetValue("out", out var requested) ? requested.Trim() : "";
+                if (format == "webp" || (outPath.Length > 0 && outPath.EndsWith(".webp", StringComparison.OrdinalIgnoreCase)))
+                {
+                    if (outPath.Length == 0) outPath = Path.ChangeExtension(file, ".webp");
+                    var quality = query.TryGetValue("quality", out var q) && int.TryParse(q, out var qv) ? qv : 100;
+                    if (!UiCaptureService.TryWebp(file, outPath, quality, out var encodeError))
+                    {
+                        await WriteTextAsync(stream, "500 Internal Server Error", "application/json; charset=utf-8",
+                            new JsonObject { ["ok"] = false, ["error"] = encodeError }.ToJsonString());
+                        return;
+                    }
+                    file = outPath;
+                }
+
                 var bytes = await File.ReadAllBytesAsync(file);
-                await WriteBytesAsync(stream, "200 OK", "image/png", bytes);
+                await WriteBytesAsync(stream, "200 OK",
+                    file.EndsWith(".webp", StringComparison.OrdinalIgnoreCase) ? "image/webp" : "image/png", bytes);
                 return;
             }
 

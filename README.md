@@ -100,6 +100,15 @@ that launches `SiaUpdater`.
 - **Showcase passport `showcase/`** — `program.ru.json`, `program.en.json`, `program.zh.json`, previews
   `preview-luma-1.webp` / `preview-vectra-9.webp` / `preview-kiber-7.webp` / `preview-qubit-11.webp` and full-size screenshots
   `screen-luma-1.png` / `screen-vectra-9.png` / `screen-kiber-7.png` / `screen-qubit-11.png` are read directly by the SiaGlobe portal.
+- **Витринный снимок своей рукой:** при запуске с `--ui-preview-port <порт>` есть
+  `GET /api/shot?theme=luma-1&format=webp&quality=78&out=<путь.webp>` (или `format=png`).
+  Захват `RenderTargetBitmap` теперь всегда исполняется в UI-нити — фоновый HTTP-запрос больше не роняет
+  программу. Перед сохранением кадра `UiCaptureService` закрашивает пути и IP-адреса, найденные в
+  видимых подписях и полях, фоном самой формы; `hide_ip` при этом остаётся включён. Это только пиксели
+  снимка: настройки, рабочая форма и конфиг не меняются. Главный кадр витрины — LUMA-1; полный —
+  `screen-<тема>.png` без чужих фонов/теней и без скруглений, превью — `preview-<тема>.webp` 720×420
+  (LUMA-1: качество около 78, ≤32 КБ). Остальные три темы — QUBIT-11, VECTRA-9, KIBER-7. Каждый кадр
+  проверяется глазами на обрезку, скругления и приватность IP/SSID/путей.
 
 ## Named pipe protocol
 
