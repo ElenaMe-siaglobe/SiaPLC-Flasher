@@ -13,9 +13,9 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <Description>SiaPLC-Flasher — портативная прошивка готовых .bin в ESP32/ESP32-S3 без PlatformIO и Python, живой Serial-монитор с поиском IP платы и полевая подмена Wi-Fi через NVS (fbd-wifi).</Description>
     <FileDescription>SiaPLC-Flasher — прошивка ESP32/ESP32-S3, Serial-монитор и настройка Wi-Fi</FileDescription>
-    <Version>0.1.39</Version>
-    <FileVersion>0.1.39</FileVersion>
-    <AssemblyVersion>0.1.39</AssemblyVersion>
+    <Version>0.1.40</Version>
+    <FileVersion>0.1.40</FileVersion>
+    <AssemblyVersion>0.1.40</AssemblyVersion>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
